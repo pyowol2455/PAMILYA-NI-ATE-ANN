@@ -16,12 +16,22 @@ const albums = [
 
             {
                 name: "Family Picture",
-                image: "images/family1.jpg"
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%205.jpeg"
+            },
+
+           {
+                name: "Family Picture",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%204.jpeg"
+            },
+
+           {
+                name: "Family Picture ( With Adopted Childrens) ",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%209.jpg"
             },
 
             {
-                name: "Our Group Picture",
-                image: "images/family2.jpg"
+                name: "Our Group Picture ( With Adopted Childrens) ",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%208.jpg"
             }
 
         ]
@@ -37,9 +47,9 @@ const albums = [
 
             {
                 name: "Random Moment",
-                image: "images/memories1.jpg"
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%206.jpeg"
             }
-
+           
         ]
     },
 
@@ -53,12 +63,12 @@ const albums = [
 
             {
                 name: "Our Gala",
-                image: "images/gala1.jpg"
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2011.jpeg"
             },
 
             {
                 name: "Another Gala",
-                image: "images/gala2.jpg"
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2010.jpg"
             }
 
         ]
@@ -70,7 +80,23 @@ const albums = [
         name: "Special Moments",
         icon: "✨",
 
-        photos: []
+        photos: [
+
+           {
+                name: "Pesto Pasta",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%207.jpeg"
+            },
+
+           {
+                name: "FOOODDS",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%201.jpeg"
+            },
+
+           {
+                name: "Another Foods",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%203.jpeg"
+            },
+        ]
 
     }
 
