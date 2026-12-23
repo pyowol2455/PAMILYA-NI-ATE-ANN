@@ -4,18 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Pamilya ni Ate Ann</title>
-
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <!-- LANDING PAGE -->
     <section id="landing">
-
         <div class="glow one"></div>
         <div class="glow two"></div>
         <div class="glow three"></div>
@@ -23,86 +19,96 @@
         <div class="sparkles" id="sparkles"></div>
 
         <div class="hero">
-
-            <div class="eyebrow">
-                A little place for our memories
-            </div>
+            <div class="eyebrow">a little place for our memories</div>
 
             <h1>Pamilya ni<br>Ate Ann</h1>
 
             <p class="subtitle">
-                Different people, countless memories,
-                one little family. Welcome to our album.
+                Different people, countless memories, one little family. Welcome to our album.
             </p>
 
             <button class="primary" onclick="showAlbums()">
-                View Family ✦
+                View Family&nbsp; ✦
             </button>
 
-            <div class="small-note">
-                Made with love ♡
-            </div>
-
+            <div class="small-note">made with love ♡</div>
         </div>
-
     </section>
 
 
-    <!-- ALBUM PAGE -->
+    <!-- ALBUMS PAGE -->
     <main id="albums">
 
         <div class="topbar">
-
-            <div class="brand">
-                ♡ Pamilya ni Ate Ann
-            </div>
-
-            <button class="back" onclick="goHome()">
-                ← Home
-            </button>
-
+            <div class="brand">♡ Pamilya ni Ate Ann</div>
+            <button class="back" onclick="goHome()">← Home</button>
         </div>
-
 
         <div class="content">
 
-            <!-- FOLDER LIST -->
+            <!-- FOLDER VIEW -->
             <section id="folderView">
 
-                <div class="section-label">
-                    Our memories, kept here
-                </div>
+                <div class="section-label">our memories, kept here</div>
 
-                <h2 class="section-title">
-                    The Family Albums
-                </h2>
+                <h2 class="section-title">The Family Albums</h2>
 
                 <p class="intro">
-                    Every folder holds a little piece of our story.
-                    Open one to see the memories inside.
+                    Every folder holds a little piece of our story. Open one to see the memories inside.
                 </p>
+
+                <div class="toolbar">
+                    <button class="action" onclick="createAlbum()">
+                        ＋ Create album
+                    </button>
+
+                    <button class="action" onclick="document.getElementById('uploadToAll').click()">
+                        ↑ Add photos
+                    </button>
+
+                    <input
+                        id="uploadToAll"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onchange="uploadPhotos(event)"
+                    >
+                </div>
 
                 <div class="folder-grid" id="folderGrid"></div>
 
             </section>
 
 
-            <!-- ALBUM CONTENT -->
+            <!-- ALBUM VIEW -->
             <section id="albumView">
 
                 <div class="album-head">
 
                     <div>
-                        <div class="section-label">
-                            Inside the folder
-                        </div>
-
+                        <div class="section-label">inside the folder</div>
                         <h2 id="albumTitle">Album</h2>
                     </div>
 
-                    <button class="action" onclick="backToFolders()">
-                        ← All albums
-                    </button>
+                    <div class="toolbar" style="margin:0">
+
+                        <button class="action" onclick="document.getElementById('albumUpload').click()">
+                            ＋ Add pictures
+                        </button>
+
+                        <button class="action" onclick="backToFolders()">
+                            ← All albums
+                        </button>
+
+                        <input
+                            id="albumUpload"
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onchange="uploadPhotos(event)"
+                        >
+
+                    </div>
 
                 </div>
 
@@ -112,34 +118,53 @@
 
         </div>
 
-
-        <footer>
-            Our memories are little treasures ♡
-        </footer>
+        <footer>Our memories are little treasures ♡</footer>
 
     </main>
 
 
-    <!-- PHOTO AND VIDEO VIEWER -->
+    <!-- LIGHTBOX / PHOTO AND VIDEO VIEWER -->
     <div id="lightbox" onclick="closeLightbox()">
 
-        <button class="close" onclick="event.stopPropagation(); closeLightbox()">
+        <button
+            class="close"
+            aria-label="Close"
+            onclick="closeLightbox()"
+        >
             ×
         </button>
 
-        <img id="largePhoto" alt="Selected memory">
+        <!-- PHOTO -->
+        <img
+            id="largePhoto"
+            src=""
+            alt="Selected memory"
+        >
 
+        <!-- LOCAL VIDEO -->
         <video
             id="largeVideo"
             controls
             playsinline
-            preload="metadata"
-            onclick="event.stopPropagation()">
-        </video>
+        ></video>
 
+        <!-- GOOGLE DRIVE VIDEO -->
+        <iframe
+            id="largeVideoFrame"
+            src=""
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            title="Family video"
+        ></iframe>
+
+        <!-- CAPTION -->
         <div class="light-caption" id="lightCaption"></div>
 
     </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
 
 </body>
 </html>
