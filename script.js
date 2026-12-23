@@ -1,361 +1,320 @@
 
-/* =================================
-   ALBUM DATA
-================================= */
-
-// Add your albums and pictures here.
-
 const albums = [
-
     {
         id: 1,
         name: "The Whole Family",
         icon: "💜",
-
         photos: [
-
             {
                 name: "Family Picture",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%205.jpeg"
             },
-
-           {
-                name: "Family Picture",
+            {
+                name: "Family Memories",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%204.jpeg"
             },
-
-           {
-                name: "Family Picture ( With Adopted Childrens) ",
+            {
+                name: "Together",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%209.jpg"
             },
-
             {
-                name: "Our Group Picture ( With Adopted Childrens) ",
+                name: "Our Family",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%208.jpg"
             }
-
         ]
     },
-
-
     {
         id: 2,
         name: "Random Memories",
         icon: "📸",
-
         photos: [
-
             {
-                name: "Random Moment",
+                name: "Random Memory",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%206.jpeg"
             }
-           
         ]
     },
-
-
     {
         id: 3,
         name: "Hangouts & Gala",
         icon: "🌷",
-
         photos: [
-
             {
-                name: "Our Gala",
+                name: "Gala Memory",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2011.jpeg"
             },
-
             {
-                name: "Another Gala",
+                name: "Hangout",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2010.jpg"
             }
-
         ]
     },
-
-
     {
         id: 4,
         name: "Special Moments",
         icon: "✨",
-
         photos: [
-
-           {
-                name: "Pesto Pasta",
+            {
+                name: "Special Memory",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%207.jpeg"
             },
-
-           {
-                name: "FOOODDS",
+            {
+                name: "Memory 1",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%201.jpeg"
             },
-
-           {
-                name: "Another Foods",
+            {
+                name: "Memory 2",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%203.jpeg"
-            },
+            }
         ]
-
+    },
+    {
+        id: 5,
+        name: "Our Videos",
+        icon: "🎬",
+        photos: [
+            {
+                name: "Our Funny Moments",
+                image: "videos/memories1.mp4",
+                type: "video"
+            },
+            {
+                name: "Random Video",
+                image: "videos/memories2.mp4",
+                type: "video"
+            },
+            {
+                name: "Our Gala Memories",
+                image: "videos/gala.mp4",
+                type: "video"
+            }
+        ]
     }
-
 ];
 
-
-let activeAlbum = null;
-
-
-/* =================================
-   RANDOM SPARKLES
-================================= */
-
-const sparkles = document.getElementById("sparkles");
-
-for (let i = 0; i < 32; i++) {
-
-    const s = document.createElement("span");
-
-    s.className = "sparkle";
-
-    s.textContent = i % 3 === 0 ? "✦" : "·";
-
-    s.style.left = Math.random() * 100 + "%";
-
-    s.style.top = Math.random() * 100 + "%";
-
-    s.style.fontSize =
-        (10 + Math.random() * 18) + "px";
-
-    s.style.animationDelay =
-        (Math.random() * 3) + "s";
-
-    sparkles.appendChild(s);
-
-}
+let currentAlbum = null;
 
 
-/* =================================
-   SHOW ALBUMS
-================================= */
-
+// SHOW ALBUMS PAGE
 function showAlbums() {
-
     document.getElementById("landing").style.display = "none";
-
     document.getElementById("albums").style.display = "block";
 
-    renderFolders();
-
-    window.scrollTo(0, 0);
-
-}
-
-
-/* =================================
-   BACK TO HOME
-================================= */
-
-function goHome() {
-
-    document.getElementById("albums").style.display = "none";
-
-    document.getElementById("landing").style.display = "flex";
-
-    window.scrollTo(0, 0);
-
-}
-
-
-/* =================================
-   DISPLAY FOLDERS
-================================= */
-
-function renderFolders() {
-
-    const grid = document.getElementById("folderGrid");
-
-    grid.innerHTML = "";
-
-    albums.forEach(album => {
-
-        const button = document.createElement("button");
-
-        button.className = "folder";
-
-        button.innerHTML = `
-
-            <span class="folder-count">
-                ${album.photos.length} photos
-            </span>
-
-            <span class="folder-icon">
-                ${album.icon}
-            </span>
-
-            <h3></h3>
-
-            <p>Open this album →</p>
-
-        `;
-
-        button.querySelector("h3").textContent = album.name;
-
-        button.onclick = () => openAlbum(album.id);
-
-        grid.appendChild(button);
-
-    });
-
-}
-
-
-/* =================================
-   OPEN ALBUM
-================================= */
-
-function openAlbum(id) {
-
-    activeAlbum = albums.find(album => album.id === id);
-
-    document.getElementById("folderView").style.display = "none";
-
-    document.getElementById("albumView").style.display = "block";
-
-    document.getElementById("albumTitle").textContent =
-        activeAlbum.name;
-
-    renderPhotos();
-
-    window.scrollTo(0, 0);
-
-}
-
-
-/* =================================
-   BACK TO FOLDERS
-================================= */
-
-function backToFolders() {
-
+    document.getElementById("folderView").style.display = "block";
     document.getElementById("albumView").style.display = "none";
 
-    document.getElementById("folderView").style.display = "block";
-
-    activeAlbum = null;
-
     renderFolders();
-
 }
 
 
-/* =================================
-   DISPLAY PHOTOS
-================================= */
+// DISPLAY FOLDERS
+function renderFolders() {
+    const folderGrid = document.getElementById("folderGrid");
 
-function renderPhotos() {
+    folderGrid.innerHTML = "";
 
-    const grid = document.getElementById("photoGrid");
+    albums.forEach(album => {
+        const photoCount = album.photos.filter(
+            photo => photo.type !== "video"
+        ).length;
 
-    grid.innerHTML = "";
+        const videoCount = album.photos.filter(
+            photo => photo.type === "video"
+        ).length;
 
-    if (activeAlbum.photos.length === 0) {
+        let countText = [];
 
-        grid.innerHTML = `
+        if (photoCount > 0) {
+            countText.push(`${photoCount} photos`);
+        }
 
-            <div class="empty">
+        if (videoCount > 0) {
+            countText.push(`${videoCount} videos`);
+        }
 
-                No pictures here yet ♡
+        const folder = document.createElement("div");
+        folder.className = "folder";
 
-            </div>
-
+        folder.innerHTML = `
+            <div class="folder-icon">${album.icon}</div>
+            <h3>${album.name}</h3>
+            <p>${countText.join(" · ")}</p>
         `;
 
-        return;
+        folder.addEventListener("click", () => {
+            openAlbum(album.id);
+        });
 
-    }
-
-
-    activeAlbum.photos.forEach(photo => {
-
-        const button = document.createElement("button");
-
-        button.className = "photo";
-
-
-        const img = document.createElement("img");
-
-        img.src = photo.image;
-
-        img.alt = photo.name;
-
-        img.loading = "lazy";
-
-
-        const label = document.createElement("span");
-
-        label.textContent = photo.name;
-
-
-        button.appendChild(img);
-
-        button.appendChild(label);
-
-
-        button.onclick = () => openLightbox(photo);
-
-
-        grid.appendChild(button);
-
+        folderGrid.appendChild(folder);
     });
-
 }
 
 
-/* =================================
-   OPEN PHOTO VIEWER
-================================= */
+// OPEN SELECTED ALBUM
+function openAlbum(id) {
+    currentAlbum = albums.find(album => album.id === id);
 
-function openLightbox(photo) {
+    if (!currentAlbum) return;
 
-    document.getElementById("largePhoto").src = photo.image;
+    document.getElementById("folderView").style.display = "none";
+    document.getElementById("albumView").style.display = "block";
 
-    document.getElementById("lightCaption").textContent =
-        photo.name;
+    document.getElementById("albumTitle").textContent = currentAlbum.name;
 
-    document.getElementById("lightbox").style.display = "flex";
-
+    renderPhotos();
 }
 
 
-/* =================================
-   CLOSE PHOTO VIEWER
-================================= */
+// DISPLAY PHOTOS AND VIDEOS
+function renderPhotos() {
+    const photoGrid = document.getElementById("photoGrid");
 
-function closeLightbox() {
+    photoGrid.innerHTML = "";
 
-    document.getElementById("lightbox").style.display = "none";
-
-}
-
-
-/* =================================
-   ESCAPE KEY
-================================= */
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-
-        closeLightbox();
-
+    if (currentAlbum.photos.length === 0) {
+        photoGrid.innerHTML = `
+            <div class="empty">
+                No memories added yet ♡
+            </div>
+        `;
+        return;
     }
 
+    currentAlbum.photos.forEach(photo => {
+        const photoCard = document.createElement("div");
+        photoCard.className = "photo";
+
+        if (photo.type === "video") {
+            const video = document.createElement("video");
+
+            video.src = photo.image;
+            video.muted = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+
+            photoCard.appendChild(video);
+
+        } else {
+            const img = document.createElement("img");
+
+            img.src = photo.image;
+            img.alt = photo.name;
+
+            photoCard.appendChild(img);
+        }
+
+        const caption = document.createElement("span");
+        caption.textContent = photo.name;
+
+        photoCard.appendChild(caption);
+
+        photoCard.addEventListener("click", () => {
+            openLightbox(photo);
+        });
+
+        photoGrid.appendChild(photoCard);
+    });
+}
+
+
+// OPEN PHOTO OR VIDEO VIEWER
+function openLightbox(photo) {
+    const lightbox = document.getElementById("lightbox");
+    const largePhoto = document.getElementById("largePhoto");
+    const largeVideo = document.getElementById("largeVideo");
+    const caption = document.getElementById("lightCaption");
+
+    caption.textContent = photo.name;
+
+    if (photo.type === "video") {
+
+        largePhoto.style.display = "none";
+
+        largeVideo.style.display = "block";
+        largeVideo.src = photo.image;
+        largeVideo.load();
+
+        lightbox.style.display = "flex";
+
+        largeVideo.play().catch(() => {});
+
+    } else {
+
+        largeVideo.pause();
+        largeVideo.removeAttribute("src");
+        largeVideo.load();
+
+        largeVideo.style.display = "none";
+
+        largePhoto.src = photo.image;
+        largePhoto.alt = photo.name;
+        largePhoto.style.display = "block";
+
+        lightbox.style.display = "flex";
+    }
+}
+
+
+// CLOSE PHOTO OR VIDEO VIEWER
+function closeLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const largeVideo = document.getElementById("largeVideo");
+
+    largeVideo.pause();
+    largeVideo.removeAttribute("src");
+    largeVideo.load();
+
+    lightbox.style.display = "none";
+}
+
+
+// RETURN TO FOLDER LIST
+function backToFolders() {
+    closeLightbox();
+
+    document.getElementById("albumView").style.display = "none";
+    document.getElementById("folderView").style.display = "block";
+}
+
+
+// RETURN TO LANDING PAGE
+function goHome() {
+    closeLightbox();
+
+    document.getElementById("albums").style.display = "none";
+    document.getElementById("landing").style.display = "flex";
+
+    document.getElementById("folderView").style.display = "block";
+    document.getElementById("albumView").style.display = "none";
+}
+
+
+// SPARKLES
+function createSparkles() {
+    const container = document.getElementById("sparkles");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < 35; i++) {
+        const sparkle = document.createElement("span");
+
+        sparkle.className = "sparkle";
+        sparkle.textContent = "✦";
+
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.top = Math.random() * 100 + "%";
+        sparkle.style.fontSize = (Math.random() * 10 + 8) + "px";
+        sparkle.style.animationDelay = Math.random() * 3 + "s";
+
+        container.appendChild(sparkle);
+    }
+}
+
+
+// INITIALIZE WEBSITE
+document.addEventListener("DOMContentLoaded", () => {
+    renderFolders();
+    createSparkles();
 });
-
-
-/* =================================
-   INITIALIZE
-================================= */
-
-renderFolders();
