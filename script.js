@@ -10,15 +10,15 @@ const albums = [
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%205.jpeg"
             },
             {
-                name: "Family Memories",
+                name: "Family Picture 2",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%204.jpeg"
             },
             {
-                name: "Together",
+                name: "PUP QC Obelisk",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%209.jpg"
             },
             {
-                name: "Our Family",
+                name: "Ninoy Aquino Parks",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%208.jpg"
             }
         ]
@@ -40,11 +40,11 @@ const albums = [
         icon: "🌷",
         photos: [
             {
-                name: "Gala Memory",
+                name: "Our Gala",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2011.jpeg"
             },
             {
-                name: "Hangout",
+                name: "Another Gala",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2010.jpg"
             }
         ]
@@ -55,15 +55,15 @@ const albums = [
         icon: "✨",
         photos: [
             {
-                name: "Special Memory",
+                name: "Pesto Pasta",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%207.jpeg"
             },
             {
-                name: "Memory 1",
+                name: "FOOOODDDS",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%201.jpeg"
             },
             {
-                name: "Memory 2",
+                name: "Another Foods",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%203.jpeg"
             }
         ]
