@@ -32,6 +32,10 @@ const albums = [
                 name: "Random Memory",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%206.jpeg"
             }
+            {
+                name: "Taga nakaw ng kawayan sa PUP QC",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2012%20-%20BOCO.jpg"
+            }
         ]
     },
     {
@@ -46,6 +50,10 @@ const albums = [
             {
                 name: "Another Gala",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2010.jpg"
+            }
+            {
+                name: "Painter Yarn???",
+                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2014.jpg"
             }
         ]
     },
