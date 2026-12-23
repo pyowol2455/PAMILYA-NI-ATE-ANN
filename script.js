@@ -103,15 +103,18 @@ const albums = [
 let currentAlbum = null;
 
 
+// CHECK IF VIDEO IS FROM GOOGLE DRIVE
+function isGoogleDrive(url) {
+    return url.includes("drive.google.com");
+}
+
+
 // SHOW ALBUMS PAGE
 function showAlbums() {
     const landing = document.getElementById("landing");
     const albumsPage = document.getElementById("albums");
 
-    if (!landing || !albumsPage) {
-        console.error("Landing or albums section not found.");
-        return;
-    }
+    if (!landing || !albumsPage) return;
 
     landing.style.display = "none";
     albumsPage.style.display = "block";
@@ -127,10 +130,7 @@ function showAlbums() {
 function renderFolders() {
     const folderGrid = document.getElementById("folderGrid");
 
-    if (!folderGrid) {
-        console.error("Folder grid not found. Check your HTML ID.");
-        return;
-    }
+    if (!folderGrid) return;
 
     folderGrid.innerHTML = "";
 
@@ -210,14 +210,15 @@ function renderPhotos() {
         photoCard.className = "photo";
 
         if (photo.type === "video") {
-            const video = document.createElement("video");
+            const banner = document.createElement("div");
+            banner.className = "video-banner";
 
-            video.src = photo.image;
-            video.muted = true;
-            video.playsInline = true;
-            video.preload = "metadata";
+            banner.innerHTML = `
+                <span class="video-icon">▶</span>
+                <span class="video-label">WATCH VIDEO</span>
+            `;
 
-            photoCard.appendChild(video);
+            photoCard.appendChild(banner);
         } else {
             const img = document.createElement("img");
 
@@ -246,35 +247,56 @@ function openLightbox(photo) {
     const lightbox = document.getElementById("lightbox");
     const largePhoto = document.getElementById("largePhoto");
     const largeVideo = document.getElementById("largeVideo");
+    const largeVideoFrame = document.getElementById("largeVideoFrame");
     const caption = document.getElementById("lightCaption");
 
-    if (!lightbox || !largePhoto || !largeVideo || !caption) return;
+    if (!lightbox || !largePhoto || !caption) return;
 
     caption.textContent = photo.name;
 
-    if (photo.type === "video") {
-        largePhoto.style.display = "none";
+    // Hide all media first
+    largePhoto.style.display = "none";
 
-        largeVideo.style.display = "block";
-        largeVideo.src = photo.image;
-        largeVideo.load();
-
-        lightbox.style.display = "flex";
-
-        largeVideo.play().catch(() => {});
-    } else {
+    if (largeVideo) {
         largeVideo.pause();
         largeVideo.removeAttribute("src");
         largeVideo.load();
-
         largeVideo.style.display = "none";
+    }
 
+    if (largeVideoFrame) {
+        largeVideoFrame.src = "";
+        largeVideoFrame.style.display = "none";
+    }
+
+    if (photo.type === "video") {
+
+        if (isGoogleDrive(photo.image)) {
+            if (!largeVideoFrame) {
+                console.error("Google Drive video frame not found in HTML.");
+                return;
+            }
+
+            largeVideoFrame.src = photo.image;
+            largeVideoFrame.style.display = "block";
+
+        } else {
+            if (!largeVideo) return;
+
+            largeVideo.src = photo.image;
+            largeVideo.style.display = "block";
+            largeVideo.load();
+
+            largeVideo.play().catch(() => {});
+        }
+
+    } else {
         largePhoto.src = photo.image;
         largePhoto.alt = photo.name;
         largePhoto.style.display = "block";
-
-        lightbox.style.display = "flex";
     }
+
+    lightbox.style.display = "flex";
 }
 
 
@@ -282,11 +304,16 @@ function openLightbox(photo) {
 function closeLightbox() {
     const lightbox = document.getElementById("lightbox");
     const largeVideo = document.getElementById("largeVideo");
+    const largeVideoFrame = document.getElementById("largeVideoFrame");
 
     if (largeVideo) {
         largeVideo.pause();
         largeVideo.removeAttribute("src");
         largeVideo.load();
+    }
+
+    if (largeVideoFrame) {
+        largeVideoFrame.src = "";
     }
 
     if (lightbox) {
@@ -344,11 +371,4 @@ function createSparkles() {
 document.addEventListener("DOMContentLoaded", function () {
     renderFolders();
     createSparkles();
-
-    // Connect the View Family button
-    const viewButton = document.querySelector(".primary");
-
-    if (viewButton) {
-        viewButton.addEventListener("click", showAlbums);
-    }
 });
