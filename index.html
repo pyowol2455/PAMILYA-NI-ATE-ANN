@@ -120,14 +120,22 @@
     </main>
 
 
-    <!-- PHOTO VIEWER -->
+    <!-- PHOTO AND VIDEO VIEWER -->
     <div id="lightbox" onclick="closeLightbox()">
 
-        <button class="close" onclick="closeLightbox()">
+        <button class="close" onclick="event.stopPropagation(); closeLightbox()">
             ×
         </button>
 
         <img id="largePhoto" alt="Selected memory">
+
+        <video
+            id="largeVideo"
+            controls
+            playsinline
+            preload="metadata"
+            onclick="event.stopPropagation()">
+        </video>
 
         <div class="light-caption" id="lightCaption"></div>
 
