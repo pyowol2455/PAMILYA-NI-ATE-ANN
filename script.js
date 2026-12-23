@@ -34,7 +34,7 @@ const albums = [
             },
             {
                 name: "Taganakaw ng kawayan sa PUP QC",
-                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/1f4bc7cf65d186efcaa059ed73b13bb826fa8d32/images/PIC%2012.jpg"
+                image: "https://i.postimg.cc/Sj0KkS0n/PIC-12-BOCO.jpg"
             }
         ]
     },
@@ -53,7 +53,7 @@ const albums = [
             },
             {
                 name: "Painter Yarn???",
-                image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/1f4bc7cf65d186efcaa059ed73b13bb826fa8d32/images/PIC%2014.jpg"
+                image: "https://i.postimg.cc/mDvc2NCH/PIC-14.jpg"
             }
         ]
     },
