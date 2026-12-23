@@ -97,8 +97,16 @@ let currentAlbum = null;
 
 // SHOW ALBUMS PAGE
 function showAlbums() {
-    document.getElementById("landing").style.display = "none";
-    document.getElementById("albums").style.display = "block";
+    const landing = document.getElementById("landing");
+    const albumsPage = document.getElementById("albums");
+
+    if (!landing || !albumsPage) {
+        console.error("Landing or albums section not found.");
+        return;
+    }
+
+    landing.style.display = "none";
+    albumsPage.style.display = "block";
 
     document.getElementById("folderView").style.display = "block";
     document.getElementById("albumView").style.display = "none";
@@ -111,6 +119,11 @@ function showAlbums() {
 function renderFolders() {
     const folderGrid = document.getElementById("folderGrid");
 
+    if (!folderGrid) {
+        console.error("Folder grid not found. Check your HTML ID.");
+        return;
+    }
+
     folderGrid.innerHTML = "";
 
     albums.forEach(album => {
@@ -122,7 +135,7 @@ function renderFolders() {
             photo => photo.type === "video"
         ).length;
 
-        let countText = [];
+        const countText = [];
 
         if (photoCount > 0) {
             countText.push(`${photoCount} photos`);
@@ -141,7 +154,7 @@ function renderFolders() {
             <p>${countText.join(" · ")}</p>
         `;
 
-        folder.addEventListener("click", () => {
+        folder.addEventListener("click", function () {
             openAlbum(album.id);
         });
 
@@ -152,9 +165,11 @@ function renderFolders() {
 
 // OPEN SELECTED ALBUM
 function openAlbum(id) {
-    currentAlbum = albums.find(album => album.id === id);
+    const selectedAlbum = albums.find(album => album.id === id);
 
-    if (!currentAlbum) return;
+    if (!selectedAlbum) return;
+
+    currentAlbum = selectedAlbum;
 
     document.getElementById("folderView").style.display = "none";
     document.getElementById("albumView").style.display = "block";
@@ -168,6 +183,8 @@ function openAlbum(id) {
 // DISPLAY PHOTOS AND VIDEOS
 function renderPhotos() {
     const photoGrid = document.getElementById("photoGrid");
+
+    if (!photoGrid || !currentAlbum) return;
 
     photoGrid.innerHTML = "";
 
@@ -193,7 +210,6 @@ function renderPhotos() {
             video.preload = "metadata";
 
             photoCard.appendChild(video);
-
         } else {
             const img = document.createElement("img");
 
@@ -208,7 +224,7 @@ function renderPhotos() {
 
         photoCard.appendChild(caption);
 
-        photoCard.addEventListener("click", () => {
+        photoCard.addEventListener("click", function () {
             openLightbox(photo);
         });
 
@@ -224,10 +240,11 @@ function openLightbox(photo) {
     const largeVideo = document.getElementById("largeVideo");
     const caption = document.getElementById("lightCaption");
 
+    if (!lightbox || !largePhoto || !largeVideo || !caption) return;
+
     caption.textContent = photo.name;
 
     if (photo.type === "video") {
-
         largePhoto.style.display = "none";
 
         largeVideo.style.display = "block";
@@ -237,9 +254,7 @@ function openLightbox(photo) {
         lightbox.style.display = "flex";
 
         largeVideo.play().catch(() => {});
-
     } else {
-
         largeVideo.pause();
         largeVideo.removeAttribute("src");
         largeVideo.load();
@@ -260,11 +275,15 @@ function closeLightbox() {
     const lightbox = document.getElementById("lightbox");
     const largeVideo = document.getElementById("largeVideo");
 
-    largeVideo.pause();
-    largeVideo.removeAttribute("src");
-    largeVideo.load();
+    if (largeVideo) {
+        largeVideo.pause();
+        largeVideo.removeAttribute("src");
+        largeVideo.load();
+    }
 
-    lightbox.style.display = "none";
+    if (lightbox) {
+        lightbox.style.display = "none";
+    }
 }
 
 
@@ -314,7 +333,14 @@ function createSparkles() {
 
 
 // INITIALIZE WEBSITE
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
     renderFolders();
     createSparkles();
+
+    // Connect the View Family button
+    const viewButton = document.querySelector(".primary");
+
+    if (viewButton) {
+        viewButton.addEventListener("click", showAlbums);
+    }
 });
