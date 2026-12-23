@@ -54,7 +54,7 @@ const albums = [
             {
                 name: "Painter Yarn???",
                 image: "https://raw.githubusercontent.com/pyowol2455/PAMILYA-NI-ATE-ANN/refs/heads/main/images/PIC%2014.jpg"
-            },
+            }
         ]
     },
     {
