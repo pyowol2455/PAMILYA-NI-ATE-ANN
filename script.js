@@ -218,7 +218,14 @@ function renderPhotos() {
                 <span class="video-label">WATCH VIDEO</span>
             `;
 
+            // Direct click handler for the purple banner
+            banner.addEventListener("click", function (event) {
+                event.stopPropagation();
+                openLightbox(photo);
+            });
+
             photoCard.appendChild(banner);
+
         } else {
             const img = document.createElement("img");
 
@@ -233,6 +240,7 @@ function renderPhotos() {
 
         photoCard.appendChild(caption);
 
+        // Entire card remains clickable
         photoCard.addEventListener("click", function () {
             openLightbox(photo);
         });
@@ -265,9 +273,12 @@ function openLightbox(photo) {
     }
 
     if (largeVideoFrame) {
-        largeVideoFrame.src = "";
         largeVideoFrame.style.display = "none";
+        largeVideoFrame.src = "";
     }
+
+    // Show the lightbox
+    lightbox.style.display = "flex";
 
     if (photo.type === "video") {
 
@@ -277,8 +288,8 @@ function openLightbox(photo) {
                 return;
             }
 
-            largeVideoFrame.src = photo.image;
             largeVideoFrame.style.display = "block";
+            largeVideoFrame.src = photo.image;
 
         } else {
             if (!largeVideo) return;
@@ -295,8 +306,6 @@ function openLightbox(photo) {
         largePhoto.alt = photo.name;
         largePhoto.style.display = "block";
     }
-
-    lightbox.style.display = "flex";
 }
 
 
