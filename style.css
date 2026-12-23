@@ -334,7 +334,7 @@ h1 {
     grid-column: 1 / -1;
 }
 
-/* PHOTO ALBUM */
+/* PHOTO AND VIDEO ALBUM */
 
 #albumView {
     display: none;
@@ -368,15 +368,17 @@ h1 {
     color: white;
     text-align: left;
     overflow: hidden;
+    transition: .25s;
 }
 
-.photo img {
+.photo img,
+.photo video {
     width: 100%;
     height: 165px;
     object-fit: cover;
     border-radius: 9px;
     display: block;
-    background: #70558e;
+    background: #160925;
 }
 
 .photo span {
@@ -390,7 +392,7 @@ h1 {
     transform: translateY(-3px);
 }
 
-/* PHOTO VIEWER */
+/* PHOTO AND VIDEO VIEWER */
 
 #lightbox {
     display: none;
@@ -403,12 +405,22 @@ h1 {
     padding: 20px;
 }
 
-#lightbox img {
+#largePhoto {
     max-width: min(92vw, 900px);
     max-height: 78vh;
     object-fit: contain;
     border-radius: 12px;
     box-shadow: 0 15px 50px #0008;
+}
+
+#largeVideo {
+    display: none;
+    max-width: min(92vw, 900px);
+    max-height: 78vh;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 15px 50px #0008;
+    background: black;
 }
 
 .close {
@@ -422,12 +434,15 @@ h1 {
     width: 42px;
     height: 42px;
     font-size: 1.4rem;
+    z-index: 2;
 }
 
 .light-caption {
     position: absolute;
     bottom: 18px;
     color: #eee;
+    text-align: center;
+    max-width: 85%;
 }
 
 /* FOOTER */
@@ -459,7 +474,8 @@ input[type="file"] {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .photo img {
+    .photo img,
+    .photo video {
         height: 145px;
     }
 
