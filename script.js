@@ -82,18 +82,18 @@ const albums = [
         icon: "🎬",
         photos: [
             {
-                name: "Our Funny Moments",
-                image: "videos/memories1.mp4",
+                name: "Luto Yarn???",
+                image: "https://drive.google.com/file/d/1VuBQUjp03qCvbLeynqOvH9DqStMReVpo/preview",
                 type: "video"
             },
             {
-                name: "Random Video",
-                image: "videos/memories2.mp4",
+                name: "Bida Bida Ampt",
+                image: "https://drive.google.com/file/d/1y_vBMNSmPrsfIcWiXA2WWpc4fTITumoH/preview",
                 type: "video"
             },
             {
-                name: "Our Gala Memories",
-                image: "videos/gala.mp4",
+                name: "Jenga with Family Manangat",
+                image: "https://drive.google.com/file/d/1EO1bSrs88KSIgwPZh1cgHl5XL9pG3xh4/preview",
                 type: "video"
             }
         ]
